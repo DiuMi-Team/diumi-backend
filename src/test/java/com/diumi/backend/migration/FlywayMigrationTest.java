@@ -25,7 +25,7 @@ class FlywayMigrationTest {
         try (Connection connection = DriverManager.getConnection(URL, "sa", "")) {
             assertThat(count(connection, "SELECT COUNT(*) FROM flyway_schema_history "
                     + "WHERE success = TRUE AND version IS NOT NULL"))
-                    .isEqualTo(14);
+                    .isEqualTo(15);
             assertThat(count(connection,
                     "SELECT COUNT(*) FROM ai_guide_rule WHERE scenario_type = 'CAFE'"))
                     .isEqualTo(43);
@@ -49,9 +49,23 @@ class FlywayMigrationTest {
                     .isEqualTo(12);
             assertThat(count(connection,
                     "SELECT COUNT(*) FROM ai_screen_context WHERE scenario_type = 'FAST_FOOD'"))
-                    .isEqualTo(15);
+                    .isEqualTo(32);
             assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button"))
-                    .isEqualTo(86);
+                    .isEqualTo(184);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_context "
+                    + "WHERE scenario_type = 'FAST_FOOD' "
+                    + "AND screen_code LIKE 'FASTFOOD_MENU_%'"))
+                    .isEqualTo(6);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_context "
+                    + "WHERE scenario_type = 'FAST_FOOD' "
+                    + "AND screen_code LIKE 'FASTFOOD_OPTION_%'"))
+                    .isEqualTo(11);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button b "
+                    + "JOIN ai_screen_context c ON c.screen_id = b.screen_id "
+                    + "WHERE c.scenario_type = 'FAST_FOOD' "
+                    + "AND c.screen_code = 'FASTFOOD_MENU_SIDE' "
+                    + "AND b.button_code = 'SIDE_SEASONED_FRIES'"))
+                    .isEqualTo(1);
             assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button b "
                     + "JOIN ai_screen_context c ON c.screen_id = b.screen_id "
                     + "WHERE c.scenario_type = 'CAFE' AND c.screen_code = 'SELECT_ORDER_TYPE' "
