@@ -25,7 +25,7 @@ class FlywayMigrationTest {
         try (Connection connection = DriverManager.getConnection(URL, "sa", "")) {
             assertThat(count(connection, "SELECT COUNT(*) FROM flyway_schema_history "
                     + "WHERE success = TRUE AND version IS NOT NULL"))
-                    .isEqualTo(16);
+                    .isEqualTo(17);
             assertThat(count(connection,
                     "SELECT COUNT(*) FROM ai_guide_rule WHERE scenario_type = 'CAFE'"))
                     .isEqualTo(43);
@@ -46,12 +46,12 @@ class FlywayMigrationTest {
                     .isEqualTo(2);
             assertThat(count(connection,
                     "SELECT COUNT(*) FROM ai_screen_context WHERE scenario_type = 'CAFE'"))
-                    .isEqualTo(12);
+                    .isEqualTo(27);
             assertThat(count(connection,
                     "SELECT COUNT(*) FROM ai_screen_context WHERE scenario_type = 'FAST_FOOD'"))
                     .isEqualTo(32);
             assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button"))
-                    .isEqualTo(184);
+                    .isEqualTo(288);
             assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_context "
                     + "WHERE scenario_type = 'FAST_FOOD' "
                     + "AND screen_code LIKE 'FASTFOOD_MENU_%'"))
@@ -83,6 +83,32 @@ class FlywayMigrationTest {
                     .isEqualTo(4);
             assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button "
                     + "WHERE screen_id IN (1215, 1216) AND label LIKE '리아%'")).isZero();
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_context "
+                    + "WHERE scenario_type = 'CAFE' AND screen_code LIKE 'CAFE_MENU_%'"))
+                    .isEqualTo(4);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_context "
+                    + "WHERE scenario_type = 'CAFE' AND screen_code LIKE 'CAFE_OPTION_%'"))
+                    .isEqualTo(5);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_context "
+                    + "WHERE scenario_type = 'CAFE' AND screen_code LIKE 'CAFE_PAID_OPTION_%'"))
+                    .isEqualTo(4);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_context "
+                    + "WHERE scenario_type = 'CAFE' AND screen_code LIKE 'CAFE_FREE_OPTION_%'"))
+                    .isEqualTo(2);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_context c "
+                    + "WHERE c.scenario_type = 'CAFE' AND c.screen_code LIKE 'CAFE_%' "
+                    + "AND NOT EXISTS (SELECT 1 FROM ai_screen_button b WHERE b.screen_id = c.screen_id)"))
+                    .isEqualTo(0);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button b "
+                    + "JOIN ai_screen_context c ON c.screen_id = b.screen_id "
+                    + "WHERE c.scenario_type = 'CAFE' AND c.screen_code = 'CAFE_MENU_DECAF' "
+                    + "AND b.button_code = 'MENU_DECAF_AMERICANO'"))
+                    .isEqualTo(1);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button b "
+                    + "JOIN ai_screen_context c ON c.screen_id = b.screen_id "
+                    + "WHERE c.scenario_type = 'CAFE' AND c.screen_code = 'CAFE_OPTION_ICE_ONLY' "
+                    + "AND b.button_code = 'TEMP_HOT'"))
+                    .isEqualTo(0);
             assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button b "
                     + "JOIN ai_screen_context c ON c.screen_id = b.screen_id "
                     + "WHERE c.scenario_type = 'CAFE' AND c.screen_code = 'SELECT_ORDER_TYPE' "
