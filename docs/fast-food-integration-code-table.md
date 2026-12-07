@@ -79,9 +79,9 @@
 | 화면 표시 | target_code |
 |---|---|
 | 소프트콘 | `DESSERT_SOFT_CONE` |
-| 선데 | `DESSERT_SUNDAE_PLAIN` |
-| 쿠키 선데 | `DESSERT_TORNADO_CHOCO_COOKIE` |
-| 초코 선데 | `DESSERT_SUNDAE_HERSHEY_CHOCO` |
+| 선데이 | `DESSERT_SUNDAE_PLAIN` |
+| 쿠키 선데이 | `DESSERT_TORNADO_CHOCO_COOKIE` |
+| 초코 선데이 | `DESSERT_SUNDAE_HERSHEY_CHOCO` |
 
 ## 4. 옵션 target_code
 

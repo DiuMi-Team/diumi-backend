@@ -45,9 +45,9 @@ final class KioskCodeLabels {
             Map.entry("DRINK_ORANGE", "오렌지"),
             Map.entry("DRINK_ORANGE_JUICE", "오렌지주스"),
             Map.entry("DESSERT_SOFT_CONE", "소프트콘"),
-            Map.entry("DESSERT_SUNDAE_PLAIN", "선데"),
-            Map.entry("DESSERT_TORNADO_CHOCO_COOKIE", "쿠키 선데"),
-            Map.entry("DESSERT_SUNDAE_HERSHEY_CHOCO", "초코 선데"),
+            Map.entry("DESSERT_SUNDAE_PLAIN", "선데이"),
+            Map.entry("DESSERT_TORNADO_CHOCO_COOKIE", "쿠키 선데이"),
+            Map.entry("DESSERT_SUNDAE_HERSHEY_CHOCO", "초코 선데이"),
             Map.entry("PAY_CARD", "신용·체크카드"),
             Map.entry("PAY_MOBILE", "모바일페이"),
             Map.entry("PAY_GIFT_CARD", "기프트카드")

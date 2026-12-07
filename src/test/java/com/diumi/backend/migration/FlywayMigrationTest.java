@@ -66,7 +66,7 @@ class FlywayMigrationTest {
                     .isEqualTo(4);
             assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button "
                     + "WHERE screen_id = 1220 AND label IN "
-                    + "('소프트콘', '선데', '쿠키 선데', '초코 선데')"))
+                    + "('소프트콘', '선데이', '쿠키 선데이', '초코 선데이')"))
                     .isEqualTo(4);
             assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button b "
                     + "JOIN ai_screen_context c ON c.screen_id = b.screen_id "

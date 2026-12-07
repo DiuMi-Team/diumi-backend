@@ -16,6 +16,6 @@ class KioskCodeLabelsTest {
         assertThat(KioskCodeLabels.label("DESSERT_SOFT_CONE")).isEqualTo("소프트콘");
         assertThat(KioskCodeLabels.label("MENU_FIRE_WING")).isEqualTo("윙 2조각");
         assertThat(KioskCodeLabels.label("DESSERT_TORNADO_CHOCO_COOKIE"))
-                .isEqualTo("쿠키 선데");
+                .isEqualTo("쿠키 선데이");
     }
 }

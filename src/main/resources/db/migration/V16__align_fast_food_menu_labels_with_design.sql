@@ -11,7 +11,7 @@ WHERE screen_id = 1216;
 
 UPDATE ai_screen_context SET description = '진행바 2/9 메뉴 선택 화면입니다. 치킨 탭이 선택되어 있고 윙 2조각, 휠레 2조각, 다리 1조각, 순살치킨이 보입니다. 메뉴에 따라 조각 수, 크기, 소스와 수량을 고릅니다.' WHERE screen_id = 1217;
 UPDATE ai_screen_context SET description = '진행바 2/9 메뉴 선택 화면입니다. 사이드 탭이 선택되어 있고 감자튀김, 양념감자, 치즈스틱, 코울슬로가 보입니다. 감자튀김은 크기, 양념감자는 맛을 추가로 고릅니다.' WHERE screen_id = 1218;
-UPDATE ai_screen_context SET description = '진행바 2/9 메뉴 선택 화면입니다. 디저트 탭이 선택되어 있고 소프트콘, 선데, 쿠키 선데, 초코 선데가 보입니다. 별도 맛 선택 없이 수량을 확인합니다.' WHERE screen_id = 1220;
+UPDATE ai_screen_context SET description = '진행바 2/9 메뉴 선택 화면입니다. 디저트 탭이 선택되어 있고 소프트콘, 선데이, 쿠키 선데이, 초코 선데이가 보입니다. 별도 맛 선택 없이 수량을 확인합니다.' WHERE screen_id = 1220;
 UPDATE ai_screen_context SET screen_name = '윙 옵션', description = '윙의 조각 수와 주문 수량을 고르는 팝업입니다. 2조각 또는 4조각을 고르고 주문담기를 누릅니다.' WHERE screen_id = 1222;
 UPDATE ai_screen_context SET screen_name = '휠레 옵션', description = '휠레의 조각 수, 소스와 주문 수량을 고르는 팝업입니다. 2조각 또는 4조각과 소스를 고른 뒤 주문담기를 누릅니다.' WHERE screen_id = 1223;
 UPDATE ai_screen_context SET screen_name = '다리 옵션', description = '다리는 별도 크기나 소스 선택 없이 수량을 확인하고 주문담기를 누릅니다.' WHERE screen_id = 1224;
@@ -49,8 +49,8 @@ UPDATE ai_screen_button SET label = '휠레 2조각', description = '조각 수�
 UPDATE ai_screen_button SET label = '다리 1조각', description = '수량을 고르는 치킨 메뉴' WHERE screen_id = 1217 AND button_code = 'MENU_CHICKEN_LEG';
 UPDATE ai_screen_button SET label = '순살치킨', description = '크기와 소스를 고를 수 있는 순살치킨 메뉴' WHERE screen_id = 1217 AND button_code = 'MENU_FRIED_BONELESS_CHICKEN';
 UPDATE ai_screen_button SET label = '감자튀김', description = 'R 또는 L 크기를 고를 수 있는 감자튀김' WHERE screen_id = 1218 AND button_code = 'SIDE_FRIES';
-UPDATE ai_screen_button SET label = '선데', description = '수량을 고르는 선데' WHERE screen_id = 1220 AND button_code = 'DESSERT_SUNDAE_PLAIN';
-UPDATE ai_screen_button SET label = '쿠키 선데', description = '수량을 고르는 쿠키 선데' WHERE screen_id = 1220 AND button_code = 'DESSERT_TORNADO_CHOCO_COOKIE';
-UPDATE ai_screen_button SET label = '초코 선데', description = '수량을 고르는 초코 선데' WHERE screen_id = 1220 AND button_code = 'DESSERT_SUNDAE_HERSHEY_CHOCO';
+UPDATE ai_screen_button SET label = '선데이', description = '수량을 고르는 선데이' WHERE screen_id = 1220 AND button_code = 'DESSERT_SUNDAE_PLAIN';
+UPDATE ai_screen_button SET label = '쿠키 선데이', description = '수량을 고르는 쿠키 선데이' WHERE screen_id = 1220 AND button_code = 'DESSERT_TORNADO_CHOCO_COOKIE';
+UPDATE ai_screen_button SET label = '초코 선데이', description = '수량을 고르는 초코 선데이' WHERE screen_id = 1220 AND button_code = 'DESSERT_SUNDAE_HERSHEY_CHOCO';
 UPDATE ai_screen_button SET label = '감자튀김(R)', description = '기본 세트 사이드' WHERE screen_id = 1221 AND button_code = 'SIDE_FRIES' AND display_order = 6;
 UPDATE ai_screen_button SET label = '감자튀김(L)', description = '큰 크기 감자튀김' WHERE screen_id = 1221 AND button_code = 'SIDE_FRIES' AND display_order = 7;
