@@ -60,6 +60,14 @@ class FlywayMigrationTest {
                     + "WHERE scenario_type = 'FAST_FOOD' "
                     + "AND screen_code LIKE 'FASTFOOD_OPTION_%'"))
                     .isEqualTo(11);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button "
+                    + "WHERE screen_id = 1217 AND label IN "
+                    + "('윙 2조각', '휠레 2조각', '다리 1조각', '순살치킨')"))
+                    .isEqualTo(4);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button "
+                    + "WHERE screen_id = 1220 AND label IN "
+                    + "('소프트콘', '선데', '쿠키 선데', '초코 선데')"))
+                    .isEqualTo(4);
             assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button b "
                     + "JOIN ai_screen_context c ON c.screen_id = b.screen_id "
                     + "WHERE c.scenario_type = 'FAST_FOOD' "
