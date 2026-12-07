@@ -27,38 +27,45 @@
 
 ## 3. 메뉴 target_code
 
-### 3.1 버거
+### 3.1 추천
 
-| 화면 표시 | target_code | 비고 |
-|---|---|---|
-| 리아 불고기 | `MENU_BULGOGI_BURGER` | 기존 미션 201 코드 유지 |
-| 리아 새우 | `MENU_SHRIMP_BURGER` | 신규 |
-| 핫크리스피치킨버거 | `MENU_CHICKEN_BURGER` | 기존 미션 202의 치킨버거 코드에 연결 |
-| 클래식치즈버거 | `MENU_CLASSIC_CHEESE_BURGER` | 신규 |
-
-추천 탭에 동일 메뉴가 노출되어도 같은 `target_code`를 사용한다.
-
-> 미션 202가 현재 `MENU_CHICKEN_BURGER`를 정답으로 사용하므로 핫크리스피치킨버거에 이 코드를 우선 연결한다. 제품명을 엄밀하게 분리하려면 미션 202의 문구와 `target_data`를 함께 변경하는 새 마이그레이션이 필요하다.
-
-### 3.2 치킨
+추천 탭은 기존 화면의 메뉴와 코드를 그대로 사용한다.
 
 | 화면 표시 | target_code |
 |---|---|
-| 화이어윙 | `MENU_FIRE_WING` |
-| 치킨휠레 | `MENU_CHICKEN_FILLET` |
-| 치킨다리 | `MENU_CHICKEN_LEG` |
-| 후라이드 순살치킨 | `MENU_FRIED_BONELESS_CHICKEN` |
+| 불고기버거 | `MENU_BULGOGI_BURGER` |
+| 치즈버거 | `MENU_CHEESE_BURGER` |
+| 치킨버거 | `MENU_CHICKEN_BURGER` |
+| 매운버거 | `MENU_SPICY_BURGER` |
 
-### 3.3 사이드
+### 3.2 버거
 
 | 화면 표시 | target_code | 비고 |
 |---|---|---|
-| 포테이토 | `SIDE_FRIES` | 기존 미션 코드 유지 |
+| 불고기버거 | `MENU_BULGOGI_BURGER` | 기존 미션 201 코드 유지 |
+| 새우버거 | `MENU_SHRIMP_BURGER` | 신규 |
+| 치킨버거 | `MENU_CHICKEN_BURGER` | 기존 미션 202 코드 유지 |
+| 치즈버거 | `MENU_CLASSIC_CHEESE_BURGER` | 버거 탭용 코드 |
+
+### 3.3 치킨
+
+| 화면 표시 | target_code |
+|---|---|
+| 윙 2조각 | `MENU_FIRE_WING` |
+| 휠레 2조각 | `MENU_CHICKEN_FILLET` |
+| 다리 1조각 | `MENU_CHICKEN_LEG` |
+| 순살치킨 | `MENU_FRIED_BONELESS_CHICKEN` |
+
+### 3.4 사이드
+
+| 화면 표시 | target_code | 비고 |
+|---|---|---|
+| 감자튀김 | `SIDE_FRIES` | 기존 미션 코드 유지 |
 | 양념감자 | `SIDE_SEASONED_FRIES` | 신규 |
 | 치즈스틱 | `SIDE_CHEESE_STICKS` | 신규 |
 | 코울슬로 | `SIDE_COLESLAW` | 신규 |
 
-### 3.4 음료
+### 3.5 음료
 
 | 화면 표시 | target_code | 비고 |
 |---|---|---|
@@ -67,14 +74,14 @@
 | 사이다 | `DRINK_CIDER` | 신규 |
 | 오렌지주스(PET) | `DRINK_ORANGE_JUICE` | 신규 |
 
-### 3.5 디저트
+### 3.6 디저트
 
 | 화면 표시 | target_code |
 |---|---|
 | 소프트콘 | `DESSERT_SOFT_CONE` |
-| 선데아이스크림 플레인 | `DESSERT_SUNDAE_PLAIN` |
-| 토네이도 초코쿠키 | `DESSERT_TORNADO_CHOCO_COOKIE` |
-| 선데 허쉬초코 | `DESSERT_SUNDAE_HERSHEY_CHOCO` |
+| 선데이 | `DESSERT_SUNDAE_PLAIN` |
+| 쿠키 선데이 | `DESSERT_TORNADO_CHOCO_COOKIE` |
+| 초코 선데이 | `DESSERT_SUNDAE_HERSHEY_CHOCO` |
 
 ## 4. 옵션 target_code
 
@@ -154,11 +161,11 @@
 | 현재 화면 | screen_code |
 |---|---|
 | 버거 옵션 | `FASTFOOD_OPTION_BURGER` |
-| 화이어윙 옵션 | `FASTFOOD_OPTION_FIRE_WING` |
-| 치킨휠레 옵션 | `FASTFOOD_OPTION_CHICKEN_FILLET` |
-| 치킨다리 옵션 | `FASTFOOD_OPTION_CHICKEN_LEG` |
+| 윙 옵션 | `FASTFOOD_OPTION_FIRE_WING` |
+| 휠레 옵션 | `FASTFOOD_OPTION_CHICKEN_FILLET` |
+| 다리 옵션 | `FASTFOOD_OPTION_CHICKEN_LEG` |
 | 순살치킨 옵션 | `FASTFOOD_OPTION_BONELESS_CHICKEN` |
-| 포테이토 옵션 | `FASTFOOD_OPTION_FRIES` |
+| 감자튀김 옵션 | `FASTFOOD_OPTION_FRIES` |
 | 양념감자 옵션 | `FASTFOOD_OPTION_SEASONED_FRIES` |
 | 치즈스틱 옵션 | `FASTFOOD_OPTION_CHEESE_STICKS` |
 | 코울슬로 옵션 | `FASTFOOD_OPTION_COLESLAW` |
@@ -246,7 +253,7 @@
 }
 ```
 
-### 치킨휠레 예시
+### 휠레 예시
 
 ```json
 {
