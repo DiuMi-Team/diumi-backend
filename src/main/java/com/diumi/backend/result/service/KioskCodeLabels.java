@@ -23,7 +23,7 @@ final class KioskCodeLabels {
             Map.entry("MENU_CHICKEN_BURGER", "치킨버거"),
             Map.entry("MENU_CHEESE_BURGER", "치즈버거"),
             Map.entry("MENU_SPICY_BURGER", "매운버거"),
-            Map.entry("MENU_SHRIMP_BURGER", "리아 새우"),
+            Map.entry("MENU_SHRIMP_BURGER", "새우버거"),
             Map.entry("MENU_CLASSIC_CHEESE_BURGER", "클래식치즈버거"),
             Map.entry("MENU_FIRE_WING", "화이어윙"),
             Map.entry("MENU_CHICKEN_FILLET", "치킨휠레"),

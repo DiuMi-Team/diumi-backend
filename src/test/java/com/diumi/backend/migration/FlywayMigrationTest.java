@@ -25,7 +25,7 @@ class FlywayMigrationTest {
         try (Connection connection = DriverManager.getConnection(URL, "sa", "")) {
             assertThat(count(connection, "SELECT COUNT(*) FROM flyway_schema_history "
                     + "WHERE success = TRUE AND version IS NOT NULL"))
-                    .isEqualTo(15);
+                    .isEqualTo(16);
             assertThat(count(connection,
                     "SELECT COUNT(*) FROM ai_guide_rule WHERE scenario_type = 'CAFE'"))
                     .isEqualTo(43);
@@ -66,6 +66,15 @@ class FlywayMigrationTest {
                     + "AND c.screen_code = 'FASTFOOD_MENU_SIDE' "
                     + "AND b.button_code = 'SIDE_SEASONED_FRIES'"))
                     .isEqualTo(1);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button "
+                    + "WHERE screen_id = 1215 AND ("
+                    + "(button_code = 'MENU_BULGOGI_BURGER' AND label = '불고기버거') OR "
+                    + "(button_code = 'MENU_CHEESE_BURGER' AND label = '치즈버거') OR "
+                    + "(button_code = 'MENU_CHICKEN_BURGER' AND label = '치킨버거') OR "
+                    + "(button_code = 'MENU_SPICY_BURGER' AND label = '매운버거'))"))
+                    .isEqualTo(4);
+            assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button "
+                    + "WHERE screen_id IN (1215, 1216) AND label LIKE '리아%'")).isZero();
             assertThat(count(connection, "SELECT COUNT(*) FROM ai_screen_button b "
                     + "JOIN ai_screen_context c ON c.screen_id = b.screen_id "
                     + "WHERE c.scenario_type = 'CAFE' AND c.screen_code = 'SELECT_ORDER_TYPE' "

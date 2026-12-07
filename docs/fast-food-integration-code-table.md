@@ -27,20 +27,29 @@
 
 ## 3. 메뉴 target_code
 
-### 3.1 버거
+### 3.1 추천
+
+추천 탭은 기존 화면의 메뉴와 코드를 그대로 사용한다.
+
+| 화면 표시 | target_code |
+|---|---|
+| 불고기버거 | `MENU_BULGOGI_BURGER` |
+| 치즈버거 | `MENU_CHEESE_BURGER` |
+| 치킨버거 | `MENU_CHICKEN_BURGER` |
+| 매운버거 | `MENU_SPICY_BURGER` |
+
+### 3.2 버거
 
 | 화면 표시 | target_code | 비고 |
 |---|---|---|
-| 리아 불고기 | `MENU_BULGOGI_BURGER` | 기존 미션 201 코드 유지 |
-| 리아 새우 | `MENU_SHRIMP_BURGER` | 신규 |
+| 불고기버거 | `MENU_BULGOGI_BURGER` | 기존 미션 201 코드 유지 |
+| 새우버거 | `MENU_SHRIMP_BURGER` | 신규 |
 | 핫크리스피치킨버거 | `MENU_CHICKEN_BURGER` | 기존 미션 202의 치킨버거 코드에 연결 |
 | 클래식치즈버거 | `MENU_CLASSIC_CHEESE_BURGER` | 신규 |
 
-추천 탭에 동일 메뉴가 노출되어도 같은 `target_code`를 사용한다.
-
 > 미션 202가 현재 `MENU_CHICKEN_BURGER`를 정답으로 사용하므로 핫크리스피치킨버거에 이 코드를 우선 연결한다. 제품명을 엄밀하게 분리하려면 미션 202의 문구와 `target_data`를 함께 변경하는 새 마이그레이션이 필요하다.
 
-### 3.2 치킨
+### 3.3 치킨
 
 | 화면 표시 | target_code |
 |---|---|
@@ -49,7 +58,7 @@
 | 치킨다리 | `MENU_CHICKEN_LEG` |
 | 후라이드 순살치킨 | `MENU_FRIED_BONELESS_CHICKEN` |
 
-### 3.3 사이드
+### 3.4 사이드
 
 | 화면 표시 | target_code | 비고 |
 |---|---|---|
@@ -58,7 +67,7 @@
 | 치즈스틱 | `SIDE_CHEESE_STICKS` | 신규 |
 | 코울슬로 | `SIDE_COLESLAW` | 신규 |
 
-### 3.4 음료
+### 3.5 음료
 
 | 화면 표시 | target_code | 비고 |
 |---|---|---|
@@ -67,7 +76,7 @@
 | 사이다 | `DRINK_CIDER` | 신규 |
 | 오렌지주스(PET) | `DRINK_ORANGE_JUICE` | 신규 |
 
-### 3.5 디저트
+### 3.6 디저트
 
 | 화면 표시 | target_code |
 |---|---|

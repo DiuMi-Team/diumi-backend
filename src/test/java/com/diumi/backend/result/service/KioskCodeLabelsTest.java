@@ -8,7 +8,7 @@ class KioskCodeLabelsTest {
 
     @Test
     void translatesAdditionalFastFoodMenuCodes() {
-        assertThat(KioskCodeLabels.label("MENU_SHRIMP_BURGER")).isEqualTo("리아 새우");
+        assertThat(KioskCodeLabels.label("MENU_SHRIMP_BURGER")).isEqualTo("새우버거");
         assertThat(KioskCodeLabels.label("MENU_FRIED_BONELESS_CHICKEN"))
                 .isEqualTo("후라이드 순살치킨");
         assertThat(KioskCodeLabels.label("SIDE_SEASONED_FRIES")).isEqualTo("양념감자");
