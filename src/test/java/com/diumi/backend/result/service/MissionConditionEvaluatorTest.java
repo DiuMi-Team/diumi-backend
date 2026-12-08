@@ -58,6 +58,51 @@ class MissionConditionEvaluatorTest {
     }
 
     @Test
+    void comparesCafeDecafAndPaidAndFreeOptionsInCartItems() {
+        String targetData = """
+                {"conditions":[
+                  {"code":"MENU","label":"디카페인 아이스 카페라떼 · 샷 추가","source":"CART_ITEM","step_code":"CART",
+                   "action_type":"NEXT","menu":"MENU_DECAF_LATTE",
+                   "expected":{"temperature":"TEMP_ICE","paid_options":{"SHOT_DECAF_ADD":1,"WHIPPED_CREAM":1}}},
+                  {"code":"FREE","label":"레몬에이드 덜 달게 · 빨대 없음","source":"CART_ITEM","step_code":"CART",
+                   "action_type":"NEXT","menu":"MENU_LEMONADE",
+                   "expected":{"sweetness":"SWEET_LESS","straw":"STRAW_NO"}},
+                  {"code":"NEW","label":"흑임자 라떼 2잔","source":"CART_ITEM","step_code":"CART",
+                   "action_type":"NEXT","menu":"MENU_BLACK_SESAME_LATTE","expected":{"quantity":2},"quantity_unit":"잔"}]}
+                """;
+        List<UserAction> actions = List.of(action("CART", ActionType.NEXT, "BUTTON_ORDER", """
+                {"items":[
+                  {"menu":"MENU_DECAF_LATTE","category":"DECAF","temperature":"TEMP_ICE",
+                   "size":"SIZE_LARGE","quantity":1,"paid_options":{"WHIPPED_CREAM":1,"SHOT_DECAF_ADD":1}},
+                  {"menu":"MENU_LEMONADE","category":"DRINK","temperature":"TEMP_ICE","size":"SIZE_LARGE",
+                   "quantity":1,"ice_amount":"ICE_LESS","sweetness":"SWEET_NORMAL"},
+                  {"menu":"MENU_AMERICANO","category":"COFFEE","temperature":"TEMP_HOT","quantity":1}]}
+                """));
+
+        List<ConditionResult> results = evaluator.evaluate(targetData, actions);
+
+        assertThat(results).extracting(ConditionResult::passed).containsExactly(true, false, false);
+        assertThat(results.get(1).detail()).isEqualTo("단맛 기본 · 빨대 선택 안 함을 골랐어요");
+        assertThat(results.get(2).detail()).isEqualTo("흑임자 라떼를 담지 않았어요");
+    }
+
+    @Test
+    void describesDifferentPaidOptionsInKorean() {
+        String targetData = """
+                {"conditions":[{"code":"MENU","label":"아메리카노 샷 추가","source":"CART_ITEM","step_code":"CART",
+                  "action_type":"NEXT","menu":"MENU_AMERICANO","expected":{"paid_options":{"SHOT_ADD":1}}}]}
+                """;
+        List<UserAction> actions = List.of(action("CART", ActionType.NEXT, "BUTTON_ORDER", """
+                {"items":[{"menu":"MENU_AMERICANO","paid_options":{"SHOT_ADD":2,"SYRUP_VANILLA":1}}]}
+                """));
+
+        List<ConditionResult> results = evaluator.evaluate(targetData, actions);
+
+        assertThat(results.get(0).passed()).isFalse();
+        assertThat(results.get(0).detail()).isEqualTo("샷 추가 2번 · 바닐라 시럽을 골랐어요");
+    }
+
+    @Test
     void returnsEmptyWhenMissionHasNoConditions() {
         assertThat(evaluator.evaluate("{\"SELECT_MENU\":{}}", List.of())).isEmpty();
     }

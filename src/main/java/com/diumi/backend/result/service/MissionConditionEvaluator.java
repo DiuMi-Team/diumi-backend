@@ -18,6 +18,7 @@ import tools.jackson.databind.ObjectMapper;
  *               예) 포장 선택, 카드 결제
  * - CART_ITEM : step_code 단계에서 마지막으로 보낸 action_data.items(장바구니) 안에서 menu가 같은 메뉴를 찾아
  *               expected의 값(온도, 사이즈, 수량, 세트, 사이드, 음료 등)이 모두 같은지 본다.
+ *               카페 유료 옵션(paid_options)은 {"SHOT_ADD": 1}처럼 코드별 개수 객체로 비교한다(순서 무관).
  */
 @Component
 public class MissionConditionEvaluator {
@@ -130,7 +131,24 @@ public class MissionConditionEvaluator {
         if ("quantity".equals(field) && actual.isNumber()) {
             return actual.asInt() + (quantityUnit == null ? "개" : quantityUnit);
         }
+        if ("paid_options".equals(field) && actual.isObject()) {
+            return describePaidOptions(actual);
+        }
         return actual.isString() ? KioskCodeLabels.label(actual.asString()) : actual.toString();
+    }
+
+    /** {"SHOT_ADD": 2, "WHIPPED_CREAM": 1} → "샷 추가 2번 · 휘핑크림" */
+    private String describePaidOptions(JsonNode paidOptions) {
+        List<String> names = new ArrayList<>();
+        for (Map.Entry<String, JsonNode> option : paidOptions.properties()) {
+            int count = option.getValue().isNumber() ? option.getValue().asInt() : 1;
+            if (count <= 0) {
+                continue;
+            }
+            String name = KioskCodeLabels.label(option.getKey());
+            names.add(count > 1 ? name + " " + count + "번" : name);
+        }
+        return names.isEmpty() ? "유료 옵션 없음" : String.join(" · ", names);
     }
 
     private String fieldName(String field) {
@@ -141,6 +159,11 @@ public class MissionConditionEvaluator {
             case "meal_type" -> "세트·단품";
             case "side" -> "사이드";
             case "drink" -> "음료";
+            case "paid_options" -> "유료 옵션";
+            case "ice_amount" -> "얼음 양";
+            case "strength" -> "커피 농도";
+            case "sweetness" -> "단맛";
+            case "straw" -> "빨대";
             default -> field;
         };
     }
