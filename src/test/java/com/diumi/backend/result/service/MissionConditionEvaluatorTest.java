@@ -103,6 +103,29 @@ class MissionConditionEvaluatorTest {
     }
 
     @Test
+    void evaluatesMenuCodeTableFastFoodOptions() {
+        String targetData = """
+                {"conditions":[
+                  {"code":"FILLET","label":"휠레 4조각 · 허니머스타드","source":"CART_ITEM",
+                   "step_code":"ORDER_REVIEW","action_type":"NEXT","menu":"MENU_FILLET",
+                   "expected":{"pieces":"PIECE_4","sauce":"SAUCE_HONEY_MUSTARD"},"quantity_unit":"개"},
+                  {"code":"FRIES","label":"감자튀김 L","source":"CART_ITEM",
+                   "step_code":"ORDER_REVIEW","action_type":"NEXT","menu":"MENU_FRIES",
+                   "expected":{"size":"SIZE_L"},"quantity_unit":"개"}]}
+                """;
+        List<UserAction> actions = List.of(action("ORDER_REVIEW", ActionType.NEXT, "BUTTON_ORDER", """
+                {"items":[
+                  {"menu":"MENU_FILLET","category":"CHICKEN","pieces":"PIECE_4","sauce":"SAUCE_HONEY_MUSTARD","quantity":1},
+                  {"menu":"MENU_FRIES","category":"SIDE","size":"SIZE_R","quantity":1}]}
+                """));
+
+        List<ConditionResult> results = evaluator.evaluate(targetData, actions);
+
+        assertThat(results).extracting(ConditionResult::passed).containsExactly(true, false);
+        assertThat(results.get(1).detail()).isEqualTo("R 사이즈를 골랐어요");
+    }
+
+    @Test
     void returnsEmptyWhenMissionHasNoConditions() {
         assertThat(evaluator.evaluate("{\"SELECT_MENU\":{}}", List.of())).isEmpty();
     }

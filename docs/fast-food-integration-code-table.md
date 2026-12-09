@@ -1,6 +1,7 @@
 # 패스트푸드 프론트엔드-백엔드 연동 코드표
 
-카페를 제외한 패스트푸드 화면의 연동 규칙이다. 모든 코드는 대문자 `SNAKE_CASE`로 전송한다.
+카페를 제외한 패스트푸드 화면의 연동 규칙이다. 메뉴·카테고리·옵션 코드는 팀 공용
+`디우미 메뉴 코드표.xlsx`의 `패스트푸드 추가 탭`을 기준으로 하며, 모든 코드는 대문자 `SNAKE_CASE`로 전송한다.
 
 ## 1. 공통 원칙
 
@@ -18,12 +19,12 @@
 
 | 화면 표시 | category_code |
 |---|---|
-| 추천 | `CATEGORY_RECOMMENDED` |
-| 버거 | `CATEGORY_BURGER` |
-| 치킨 | `CATEGORY_CHICKEN` |
-| 사이드 | `CATEGORY_SIDE` |
-| 음료 | `CATEGORY_DRINK` |
-| 디저트 | `CATEGORY_DESSERT` |
+| 추천 | `CATEGORY_RECOMMENDED` (엑셀 범위 밖의 기존 코드) |
+| 버거 | `BURGER` |
+| 치킨 | `CHICKEN` |
+| 사이드 | `SIDE` |
+| 음료 | `DRINK` |
+| 디저트 | `DESSERT` |
 
 ## 3. 메뉴 target_code
 
@@ -45,43 +46,43 @@
 | 불고기버거 | `MENU_BULGOGI_BURGER` | 기존 미션 201 코드 유지 |
 | 새우버거 | `MENU_SHRIMP_BURGER` | 신규 |
 | 치킨버거 | `MENU_CHICKEN_BURGER` | 기존 미션 202 코드 유지 |
-| 치즈버거 | `MENU_CLASSIC_CHEESE_BURGER` | 버거 탭용 코드 |
+| 치즈버거 | `MENU_CHEESE_BURGER` | 추천 탭과 동일 코드 |
 
 ### 3.3 치킨
 
 | 화면 표시 | target_code |
 |---|---|
-| 윙 2조각 | `MENU_FIRE_WING` |
-| 휠레 2조각 | `MENU_CHICKEN_FILLET` |
-| 다리 1조각 | `MENU_CHICKEN_LEG` |
-| 순살치킨 | `MENU_FRIED_BONELESS_CHICKEN` |
+| 윙 2조각 | `MENU_WING` |
+| 휠레 2조각 | `MENU_FILLET` |
+| 다리 1조각 | `MENU_DRUMSTICK` |
+| 순살치킨 | `MENU_BONELESS` |
 
 ### 3.4 사이드
 
 | 화면 표시 | target_code | 비고 |
 |---|---|---|
-| 감자튀김 | `SIDE_FRIES` | 기존 미션 코드 유지 |
-| 양념감자 | `SIDE_SEASONED_FRIES` | 신규 |
-| 치즈스틱 | `SIDE_CHEESE_STICKS` | 신규 |
-| 코울슬로 | `SIDE_COLESLAW` | 신규 |
+| 감자튀김 | `MENU_FRIES` | 추가 탭 메뉴 코드 |
+| 양념감자 | `MENU_SEASONED_FRIES` | 추가 탭 메뉴 코드 |
+| 치즈스틱 | `MENU_CHEESE_STICK` | 추가 탭 메뉴 코드 |
+| 코울슬로 | `MENU_COLESLAW` | 추가 탭 메뉴 코드 |
 
 ### 3.5 음료
 
 | 화면 표시 | target_code | 비고 |
 |---|---|---|
-| 콜라 | `DRINK_COLA` | 기존 미션 코드 유지 |
-| 제로슈거콜라 | `DRINK_ZERO_COLA` | 기존 미션 코드 유지 |
-| 사이다 | `DRINK_CIDER` | 신규 |
-| 오렌지주스(PET) | `DRINK_ORANGE_JUICE` | 신규 |
+| 콜라 | `MENU_COLA` | 추가 탭 메뉴 코드 |
+| 제로콜라 | `MENU_ZERO_COLA` | 추가 탭 메뉴 코드 |
+| 사이다 | `MENU_CIDER` | 추가 탭 메뉴 코드 |
+| 오렌지주스 | `MENU_ORANGE_JUICE` | 추가 탭 메뉴 코드 |
 
 ### 3.6 디저트
 
 | 화면 표시 | target_code |
 |---|---|
-| 소프트콘 | `DESSERT_SOFT_CONE` |
-| 선데이 | `DESSERT_SUNDAE_PLAIN` |
-| 쿠키 선데이 | `DESSERT_TORNADO_CHOCO_COOKIE` |
-| 초코 선데이 | `DESSERT_SUNDAE_HERSHEY_CHOCO` |
+| 소프트콘 | `MENU_SOFT_CONE` |
+| 선데이 | `MENU_SUNDAE_PLAIN` |
+| 쿠키 선데이 | `MENU_TORNADO_CHOCO_COOKIE` |
+| 초코 선데이 | `MENU_SUNDAE_HERSHEY_CHOCO` |
 
 ## 4. 옵션 target_code
 
@@ -92,8 +93,8 @@
 | 단품/버거만 | `MEAL_SINGLE` |
 | 세트 | `MEAL_SET` |
 | 라지 세트 | `MEAL_LARGE_SET` |
-| R/기본 크기 | `SIZE_REGULAR` |
-| L/큰 크기 | `SIZE_LARGE` |
+| R/기본 크기 (추가 탭 옵션) | `SIZE_R` |
+| L/큰 크기 (추가 탭 옵션) | `SIZE_L` |
 | 수량 증가 | `QUANTITY_PLUS` |
 | 수량 감소 | `QUANTITY_MINUS` |
 
@@ -109,19 +110,21 @@
 | 토마토 추가 | `TOPPING_TOMATO` |
 | 비프패티 추가 | `TOPPING_BEEF_PATTY` |
 
-세트 사이드와 음료는 메뉴 코드인 `SIDE_*`, `DRINK_*`를 그대로 옵션 `target_code`로 사용한다.
+기존 버거 세트 화면(RBM03·RBM04)의 사이드와 음료 옵션은 기존 미션 호환을 위해
+`SIDE_*`, `DRINK_*`, `SIZE_REGULAR`, `SIZE_LARGE` 코드를 그대로 사용한다.
+추가 탭에서 메뉴 자체를 선택할 때는 위의 `MENU_*` 코드를 사용한다.
 
 ### 4.3 치킨
 
 | 선택 항목 | target_code |
 |---|---|
-| 2조각 | `PIECES_2` |
-| 4조각 | `PIECES_4` |
-| 스위트앤사워 소스 | `SAUCE_SWEET_AND_SOUR` |
+| 2조각 | `PIECE_2` |
+| 4조각 | `PIECE_4` |
+| 스위트앤사워 소스 | `SAUCE_SWEET_SOUR` |
 | 허니머스타드 소스 | `SAUCE_HONEY_MUSTARD` |
-| 크리미양념 소스 | `SAUCE_CREAMY_SEASONED` |
+| 크리미양념 소스 | `SAUCE_CREAMY` |
 | 소이허니 소스 | `SAUCE_SOY_HONEY` |
-| 양념치킨 소스 | `SAUCE_SEASONED_CHICKEN` |
+| 양념치킨 소스 | `SAUCE_YANGNYEOM` |
 
 ### 4.4 양념감자
 
@@ -143,7 +146,7 @@
 
 ## 5. AI screen_code
 
-아래 코드는 새 디자인의 화면별 버튼 정보를 AI에게 전달하기 위한 값이다. 백엔드의 AI 화면 정보 시드에도 동일하게 등록해야 한다.
+AI 연결 요청의 `screenCode`에 아래 값을 보낸다. 엑셀의 화면 ID는 디자인 식별자이며 AI API 화면 코드와 별개다. V18은 이 화면들이 AI에 전달하는 버튼 코드를 엑셀 기준으로 맞춘다.
 
 ### 5.1 메뉴 목록 화면
 
@@ -160,7 +163,8 @@
 
 | 현재 화면 | screen_code |
 |---|---|
-| 버거 옵션 | `FASTFOOD_OPTION_BURGER` |
+| 버거 세트·단품 (RBM03) | `SELECT_MEAL_TYPE` |
+| 버거 세트 사이드·음료 (RBM04) | `SELECT_SIDE` / `SELECT_DRINK` |
 | 윙 옵션 | `FASTFOOD_OPTION_FIRE_WING` |
 | 휠레 옵션 | `FASTFOOD_OPTION_CHICKEN_FILLET` |
 | 다리 옵션 | `FASTFOOD_OPTION_CHICKEN_LEG` |
@@ -169,8 +173,11 @@
 | 양념감자 옵션 | `FASTFOOD_OPTION_SEASONED_FRIES` |
 | 치즈스틱 옵션 | `FASTFOOD_OPTION_CHEESE_STICKS` |
 | 코울슬로 옵션 | `FASTFOOD_OPTION_COLESLAW` |
-| 음료 옵션 | `FASTFOOD_OPTION_DRINK` |
+| 탄산음료 옵션 (FO12) | `FASTFOOD_OPTION_DRINK` |
+| 오렌지주스 옵션 (FO12 수량만) | `FASTFOOD_OPTION_ORANGE_JUICE` |
 | 디저트 옵션 | `FASTFOOD_OPTION_DESSERT` |
+
+`FASTFOOD_OPTION_BURGER`는 기존 버거 옵션 팝업을 쓰는 클라이언트의 화면 코드다. 코드표의 RBM03·RBM04 흐름은 위 단계별 화면 코드를 사용한다.
 
 결제 등 기존 화면은 기존 코드를 유지한다.
 
@@ -203,33 +210,14 @@
 
 ## 7. action_data 표준 형식
 
-메뉴 종류마다 존재하는 필드만 포함한다. 없는 값을 `null`로 채울 필요는 없다.
-
-```json
-{
-  "menu": "MENU_BULGOGI_BURGER",
-  "category": "CATEGORY_BURGER",
-  "quantity": 1,
-  "meal_type": "MEAL_SET",
-  "bun": "BUN_DEFAULT",
-  "size": "SIZE_REGULAR",
-  "pieces": 2,
-  "sauce": "SAUCE_HONEY_MUSTARD",
-  "flavor": "FLAVOR_CHEESE",
-  "side": "SIDE_FRIES",
-  "side_size": "SIZE_REGULAR",
-  "drink": "DRINK_COLA",
-  "drink_size": "SIZE_REGULAR",
-  "toppings": ["TOPPING_CHEESE"]
-}
-```
+메뉴 종류마다 존재하는 필드만 포함한다. 윙·휠레의 `pieces`는 `PIECE_2` 또는 `PIECE_4` 코드로 보낸다.
 
 ### 버거 세트 예시
 
 ```json
 {
   "menu": "MENU_BULGOGI_BURGER",
-  "category": "CATEGORY_BURGER",
+  "category": "BURGER",
   "quantity": 1,
   "meal_type": "MEAL_SET",
   "bun": "BUN_DEFAULT",
@@ -245,10 +233,9 @@
 
 ```json
 {
-  "menu": "SIDE_SEASONED_FRIES",
-  "category": "CATEGORY_SIDE",
+  "menu": "MENU_SEASONED_FRIES",
+  "category": "SIDE",
   "quantity": 1,
-  "size": "SIZE_REGULAR",
   "flavor": "FLAVOR_CHEESE"
 }
 ```
@@ -257,11 +244,11 @@
 
 ```json
 {
-  "menu": "MENU_CHICKEN_FILLET",
-  "category": "CATEGORY_CHICKEN",
+  "menu": "MENU_FILLET",
+  "category": "CHICKEN",
   "quantity": 1,
-  "pieces": 2,
-  "sauce": "SAUCE_SWEET_AND_SOUR"
+  "pieces": "PIECE_2",
+  "sauce": "SAUCE_SWEET_SOUR"
 }
 ```
 
@@ -276,7 +263,7 @@
     "items": [
       {
         "menu": "MENU_BULGOGI_BURGER",
-        "category": "CATEGORY_BURGER",
+        "category": "BURGER",
         "quantity": 1,
         "meal_type": "MEAL_SET",
         "bun": "BUN_DEFAULT",
@@ -294,11 +281,11 @@
 
 ## 8. 백엔드 구현 체크리스트
 
-- [ ] 위 신규 `screen_code`를 AI 화면 정보/버튼 시드에 등록
-- [ ] `KioskCodeLabels`에 신규 메뉴·옵션 한글 이름 등록
+- [x] 위 신규 `screen_code`를 AI 화면 정보/버튼 시드에 등록
+- [x] `KioskCodeLabels`에 신규 메뉴·옵션 한글 이름 등록
 - [ ] 신규 메뉴를 사용하는 미션을 만들 경우 `mission.target_data`와 `conditions` 추가
-- [ ] 메뉴 종류별 `action_data.items` 결과 판정 테스트 추가
-- [ ] 신규 화면별 AI 연결 테스트 추가
+- [x] 휠레·감자튀김의 `action_data.items` 결과 판정 테스트 추가
+- [x] 휠레 화면의 코드가 AI 연결 프롬프트에 포함되는지 테스트
 - [ ] 자유 체험에서 모든 메뉴·옵션 행동이 `is_valid = null`로 저장되는지 확인
 - [ ] 실전 미션에서 카테고리 탭 클릭을 행동 API로 보내지 않는지 프론트와 확인
 - [ ] Swagger 행동 기록 예시에 버거·치킨·사이드 항목 추가
