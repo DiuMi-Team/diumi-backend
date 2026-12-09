@@ -26,6 +26,18 @@ class KioskCodeLabelsTest {
     }
 
     @Test
+    void translatesMenuCodeTableFastFoodCodes() {
+        assertThat(KioskCodeLabels.label("MENU_WING")).isEqualTo("윙");
+        assertThat(KioskCodeLabels.label("MENU_FILLET")).isEqualTo("휠레");
+        assertThat(KioskCodeLabels.label("MENU_SEASONED_FRIES")).isEqualTo("양념감자");
+        assertThat(KioskCodeLabels.label("MENU_ZERO_COLA")).isEqualTo("제로콜라");
+        assertThat(KioskCodeLabels.label("MENU_SUNDAE_PLAIN")).isEqualTo("선데이");
+        assertThat(KioskCodeLabels.label("PIECE_2")).isEqualTo("2조각");
+        assertThat(KioskCodeLabels.label("SAUCE_SWEET_SOUR")).isEqualTo("스위트앤사워");
+        assertThat(KioskCodeLabels.label("SIZE_R")).isEqualTo("R 사이즈");
+    }
+
+    @Test
     void translatesAdditionalCafeMenuAndOptionCodes() {
         assertThat(KioskCodeLabels.label("MENU_BLACK_SESAME_LATTE")).isEqualTo("흑임자 라떼");
         assertThat(KioskCodeLabels.label("MENU_DECAF_AMERICANO")).isEqualTo("디카페인 아메리카노");

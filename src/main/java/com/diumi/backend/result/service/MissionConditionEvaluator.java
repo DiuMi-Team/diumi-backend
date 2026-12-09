@@ -159,6 +159,10 @@ public class MissionConditionEvaluator {
             case "meal_type" -> "세트·단품";
             case "side" -> "사이드";
             case "drink" -> "음료";
+            case "pieces" -> "조각 수";
+            case "sauce" -> "소스";
+            case "flavor" -> "맛";
+            case "bun" -> "빵";
             case "paid_options" -> "유료 옵션";
             case "ice_amount" -> "얼음 양";
             case "strength" -> "커피 농도";
