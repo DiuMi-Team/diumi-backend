@@ -214,6 +214,32 @@ class AiConnectionServiceTest {
     }
 
     @Test
+    void sendsFastFoodFilletCodesToRealtimePrompt() throws Exception {
+        String screenCode = "FASTFOOD_OPTION_CHICKEN_FILLET";
+        scenario = new Scenario(2L, "FAST_FOOD", "패스트푸드 주문", "햄버거 주문",
+                "fast-food.png", true);
+        step = new ScenarioStep(scenario, "SELECT_MEAL_TYPE", 3, "구성 고르기", null);
+        setId(step, 23L);
+        when(sessionRepository.findById(SESSION_ID)).thenReturn(Optional.of(session(SessionType.REAL_FREE)));
+        when(stepRepository.findById(23L)).thenReturn(Optional.of(step));
+        when(screenInfoService.find("FAST_FOOD", screenCode)).thenReturn(Optional.of(new AiScreenInfo(
+                new AiScreenContext("FAST_FOOD", screenCode, "휠레 옵션", "조각 수와 소스를 고릅니다.", true),
+                List.of(
+                        new AiScreenButton(1223L, "PIECE_4", "4조각", "메뉴 가격은 5,500원입니다.", 2),
+                        new AiScreenButton(1223L, "SAUCE_SWEET_SOUR", "스위트앤사워", "기본 소스입니다.", 3)))));
+        when(realtimeClient.createClientSecret(any(), any())).thenReturn(
+                new ClientSecret("ek_fast_food", 1792990800L, "sess_fast_food", "gpt-realtime"));
+
+        service.start(SESSION_ID, visitor, new StartAiConnectionRequest(23L, screenCode));
+
+        ArgumentCaptor<String> promptCaptor = ArgumentCaptor.forClass(String.class);
+        verify(realtimeClient).createClientSecret(any(), promptCaptor.capture());
+        assertThat(promptCaptor.getValue())
+                .contains("현재 화면 코드: " + screenCode)
+                .contains("4조각 [PIECE_4]", "스위트앤사워 [SAUCE_SWEET_SOUR]");
+    }
+
+    @Test
     void addsScreenLayoutAndButtonsToPrompt() {
         when(sessionRepository.findById(SESSION_ID)).thenReturn(Optional.of(session(SessionType.REAL_MISSION)));
         when(stepRepository.findById(14L)).thenReturn(Optional.of(step));
